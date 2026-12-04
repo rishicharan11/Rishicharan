@@ -1,4 +1,4 @@
-/* Shapes interlude — Locomotive-style marquee, blue band of flat shapes, staircase name.
+/* Shapes interlude — blue band of flat shapes and staircase name.
    Everything scoped to #shapes; keyframes prefixed sh-. Scroll motion only under [data-8b-live]. */
 
 #shapes {
@@ -17,39 +17,7 @@
 }
 #shapes svg { display: block; }
 
-/* 1 — marquee strip */
-#shapes .sh-strip {
-  position: relative;
-  padding-block: clamp(12px, 1.6vw, 24px) clamp(18px, 2.4vw, 36px);
-  font-family: var(--font-2, "TikTok Sans", Arial, sans-serif);
-  font-weight: 300;
-  font-size: clamp(68px, 11.5vw, 184px);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  font-variation-settings: "wdth" 75;
-  font-stretch: 75%;
-}
-#shapes .sh-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  white-space: nowrap;
-  translate: -6% 0;
-}
-#shapes .sh-word { padding-bottom: .06em; }
-#shapes .sh-glyph {
-  flex: none;
-  width: .62em;
-  height: .62em;
-  margin-inline: .34em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* 2 — blue band */
+/* 1 — blue band */
 #shapes .sh-band {
   position: relative;
   overflow: clip;
@@ -155,7 +123,7 @@
 #shapes .sh-sq--ring { --l: 47%; --t: 2%; --w: max(130px, 19vw); --r: 45deg; fill: var(--sh-white); }
 #shapes .sh-sq--white { --l: 70%; --t: 38%; --w: max(130px, 18vw); --r: -10deg; fill: var(--sh-white); }
 
-/* 3 — staircase name */
+/* 2 — staircase name */
 #shapes .sh-stair {
   padding: clamp(48px, 7vw, 112px) var(--sh-gut);
   font-weight: 500;
@@ -192,18 +160,11 @@
 }
 
 /* scroll-driven motion */
-@keyframes sh-marq { from { translate: 0 0; } to { translate: -34% 0; } }
 @keyframes sh-par {
   from { translate: var(--x0, 0) var(--y0, 0); rotate: calc(var(--r, 0deg) - var(--spin, 0deg)); }
   to { translate: var(--x1, 0) var(--y1, 0); rotate: calc(var(--r, 0deg) + var(--spin, 0deg)); }
 }
 
-[data-8b-live] #shapes .sh-strip { view-timeline: --sh-strip block; }
-[data-8b-live] #shapes .sh-track {
-  animation: sh-marq linear both;
-  animation-timeline: --sh-strip;
-  animation-range: cover 0% cover 100%;
-}
 [data-8b-live] #shapes .sh-field--top { view-timeline: --sh-top block; }
 [data-8b-live] #shapes .sh-field--low { view-timeline: --sh-low block; }
 [data-8b-live] #shapes .sh-pills { view-timeline: --sh-pills block; }

@@ -58,7 +58,7 @@ flat coral/blue stadiums.
    with the coral starburst.
 3. `#practice` (Services) — four staggered cards (blue, black, blue, soft) dealt from a pile on scroll.
 4. `#work` (Selected work) — three hairline rows: Closet, Hydr8, Pulse; titles stretch, shots open from a pill.
-5. `#shapes` — fragment (marquee strip + blue band of parallax shapes).
+5. `#shapes` — blue band of parallax shapes followed by the staircase name.
 6. `#method` (Process) — blue band; Research, Define, Design, Test & ship slide under a coral playhead on a sticky stage.
 7. `#contact` — blue band, title words skid in, coral band grows; email placeholder, form (sends nothing yet),
    template credit.

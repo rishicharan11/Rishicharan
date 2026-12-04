@@ -88,7 +88,6 @@
     el.textContent = '';
     this.grid = document.createElement('div');
     this.grid.className = 'fb-grid';
-    this.grid.setAttribute('aria-hidden', 'true');
 
     this.sr = document.createElement('p');
     this.sr.className = 'fb-sr';
@@ -99,10 +98,10 @@
     btn.setAttribute('aria-pressed', 'false');
     btn.setAttribute('aria-label', 'Pause role animation');
     btn.appendChild(icon('fb-ico-pause', 'M2 1h2v8H2zM6 1h2v8H6z'));
-    btn.appendChild(icon('fb-ico-play', 'M2.5 1l6 4-6 4z'));
+    btn.appendChild(icon('fb-ico-play', 'M2 1l6 4-6 4z'));
 
+    this.grid.appendChild(btn);
     el.appendChild(this.grid);
-    el.appendChild(btn);
     el.appendChild(this.sr);
     this.updateSr();
   };
@@ -171,7 +170,7 @@
       if (!best || t > best.tile + 0.5) best = { cols: c, rows: m.rows, roleRows: m.roleRows, tile: t };
     }
     // trim columns no line uses, so the board hugs its text
-    var self2 = this, lead2 = this.lead ? this.lead + ' ' : '', used = 0;
+    var lead2 = this.lead ? this.lead + ' ' : '', used = 0;
     var all = wrap(this.intro, best.cols).concat(wrap(this.outro(), best.cols));
     this.roles.forEach(function (r) { all = all.concat(wrap(lead2 + r, best.cols)); });
     all.forEach(function (l) { used = Math.max(used, l.length); });
@@ -190,7 +189,6 @@
     s.setProperty('--fb-tile', tile + 'px');
     s.setProperty('--fb-gap', gap + 'px');
     s.setProperty('--fb-cols', cols);
-    s.setProperty('--fb-rows', rows);
 
     if (cols === this.cols && rows === this.rows) return;
     this.cols = cols;
@@ -203,27 +201,29 @@
   Board.prototype.rebuildTiles = function () {
     this.stopAnim(false);
     this.clearHovers();
-    var n = this.cols * this.rows;
+    // The last cell is reserved for the button. Keep it mounted to preserve focus on resize.
+    var n = this.cols * this.rows - 1;
     var frag = document.createDocumentFragment();
     var target = this.started || mqReduce.matches ? this.target() : null;
+    this.tiles.forEach(function (tile) { tile.remove(); });
     this.tiles = [];
     this.shown = [];
     for (var i = 0; i < n; i++) {
       var t = document.createElement('span');
       t.className = 'fb-t';
+      t.setAttribute('aria-hidden', 'true');
       var ch = target ? target[i] : ' ';
       t.textContent = ch === ' ' ? '' : ch;
       this.tiles.push(t);
       this.shown.push(ch);
       frag.appendChild(t);
     }
-    this.grid.textContent = '';
-    this.grid.appendChild(frag);
+    this.grid.insertBefore(frag, this.btn);
     if (target) this.started = true;
   };
 
   Board.prototype.target = function () {
-    return this.compose(this.roleIndex, this.cols, this.roleRows, this.rows);
+    return this.compose(this.roleIndex, this.cols, this.roleRows, this.rows).slice(0, -1);
   };
 
   Board.prototype.setChar = function (i, ch, fill) {
@@ -246,7 +246,7 @@
     );
   };
 
-  // Animate from what is shown to `target`. Only tiles whose char changes scramble.
+  // Scramble every letter tile in the wave. The playback button stays in place.
   Board.prototype.go = function (target, intro) {
     if (mqReduce.matches) {
       this.stopAnim(false);

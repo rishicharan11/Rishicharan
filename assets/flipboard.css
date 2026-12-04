@@ -10,7 +10,6 @@
   --fb-tile: 32px;   /* overwritten by JS */
   --fb-gap: 4px;     /* overwritten by JS */
   --fb-cols: 21;     /* overwritten by JS */
-  --fb-rows: 3;      /* overwritten by JS */
   position: relative;
   width: 100%;
   max-width: var(--fb-max, 760px);
@@ -30,7 +29,8 @@
   margin-inline: auto;
 }
 
-.fb-t {
+.fb-t,
+.fb-pause {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,6 +39,9 @@
   border-radius: calc(var(--fb-tile) * 0.12);
   background: var(--fb-tile-bg);
   color: var(--fb-ink);
+}
+
+.fb-t {
   font-size: calc(var(--fb-tile) * 0.6);
   line-height: 1;
   letter-spacing: 0;
@@ -56,33 +59,23 @@
 .fb-t[data-fill="black"] { background: var(--fb-black); }
 .fb-t[data-fill="light"] { background: var(--fb-light); }
 
-/* Pause / play: sits exactly on the bottom-right tile */
+/* The playback button occupies the last cell of the same grid as the tiles. */
 .fb-pause {
-  position: absolute;
-  left: calc((var(--fb-cols) - 1) * (var(--fb-tile) + var(--fb-gap)));
-  top: calc((var(--fb-rows) - 1) * (var(--fb-tile) + var(--fb-gap)));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--fb-tile);
-  height: var(--fb-tile);
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: calc(var(--fb-tile) * 0.12);
-  background: var(--fb-tile-bg);
-  color: var(--fb-ink);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .fb-pause svg {
-  width: 38%;
-  height: 38%;
+  width: max(12px, 38%);
+  height: max(12px, 38%);
   opacity: .62;
   transition: opacity .15s ease;
 }
-.fb-pause:hover svg { opacity: 1; }
-.fb-pause:focus { outline: none; }
+.fb-pause:hover svg,
+.fb-pause:focus-visible svg,
+.fb-pause:active svg { opacity: 1; }
 .fb-pause:focus-visible {
   outline: 2px solid var(--fb-coral);
   outline-offset: 2px;
@@ -107,6 +100,3 @@
 
 /* Before JS lays it out, reserve roughly the right height to avoid a jump */
 .fb:not(.fb--ready) { min-height: calc(var(--fb-tile) * 3 + var(--fb-gap) * 2); }
-
-/* The last cell sits under the pause button */
-.fb-t:last-child { visibility: hidden; }
