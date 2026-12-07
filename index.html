@@ -404,9 +404,8 @@ svg.shp { overflow: visible; }
   #contact .ct-band::after { content: ""; position: absolute; top: 18%; bottom: 18%; right: 1.4%; aspect-ratio: 1; border-radius: 50%; background: var(--black); }
   #contact .ct-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 96px); }
   #contact .ct-info { display: grid; align-content: start; gap: 22px; }
-  #contact .ct-mail { font-family: var(--font-1); font-size: clamp(22px, 2.4vw, 34px); font-weight: 500; letter-spacing: -0.03em; justify-self: start; }
+  #contact .ct-mail { font-family: var(--font-1); font-size: clamp(22px, 2.4vw, 34px); font-weight: 500; letter-spacing: -0.03em; justify-self: start; overflow-wrap: anywhere; }
   #contact .ct-info .m-text { color: var(--cap); max-width: 38ch; }
-  #contact .ct-links { display: flex; flex-wrap: wrap; gap: 10px 24px; color: var(--blue); }
   #contact .m-field__label { color: var(--cap); }
   #contact .m-field__input { border-bottom-color: var(--blue); color: var(--blue); }
   #contact .m-field__input:focus-visible { outline-color: var(--blue); }
@@ -415,8 +414,6 @@ svg.shp { overflow: visible; }
   #contact .ct-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
   #contact .ct-send { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
   #contact .ct-status { color: var(--blue); }
-  #contact .ct-status[hidden] { display: none; }
-  #contact .ct-credit { margin-top: clamp(56px, 7vw, 96px); padding-top: 18px; border-top: 1px solid var(--hairline); font-size: 12px; color: var(--cap); }
   @media (max-width: 860px) {
     #contact .ct-grid { grid-template-columns: 1fr; }
     #contact .ct-pair { grid-template-columns: 1fr; }
@@ -557,7 +554,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </script>
 </head>
 <body class="m-text">
-<!-- navigation: logo, four section links and a Get in touch pill; on phones a Menu button opens a full-screen overlay -->
+<!-- Navigation: portfolio logo and a corner menu with section and profile links. -->
 <header id="site-nav" data-8b-section="navigation">
   <div class="nav__bar">
     <a class="nav__logo" href="#opening" aria-label="Rishi Charan, back to the top">
@@ -573,18 +570,19 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div class="nm-wrap">
           <div id="nm-menu" class="nm-menu">
             <nav class="nm-main" aria-label="Main">
-              <a href="#work" style="--k:0">Work</a>
-              <a href="#practice" style="--k:1">Services</a>
-              <a href="#method" style="--k:2">Process</a>
-              <a href="#contact" style="--k:3">Contact</a>
+              <a href="#about" style="--k:0">About</a>
+              <a href="#work" style="--k:1">Work</a>
+              <a href="#practice" style="--k:2">Service</a>
+              <a href="#footer" style="--k:3">Play</a>
+              <a href="#contact" style="--k:4">Let’s Talk</a>
             </nav>
-            <div class="nm-sub" style="--k:4">
+            <div class="nm-sub" style="--k:5">
               <p class="nm-label">Elsewhere</p>
               <ul>
-                <li><a href="https://dribbble.com/rishi-charan" target="_blank" rel="noopener">Dribbble</a></li>
-                <li><a href="https://www.behance.net/rishi_charan" target="_blank" rel="noopener">Behance</a></li>
-                <li><a href="https://github.com/rishicharan11" target="_blank" rel="noopener">GitHub</a></li>
-                <li><a href="mailto:rishi041104@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/rishicharan/" target="_blank" rel="noopener"><img src="assets/menu/linkedin.png" width="32" height="32" alt="LinkedIn"></a></li>
+                <li><a href="https://www.behance.net/rishi_charan" target="_blank" rel="noopener"><img src="assets/menu/behance.png" width="32" height="32" alt="Behance"></a></li>
+                <li><a href="https://github.com/rishicharan11" target="_blank" rel="noopener"><img src="assets/menu/github.png" width="32" height="32" alt="GitHub"></a></li>
+                <li><a href="assets/rishi-charan-resume.pdf" target="_blank" rel="noopener"><img src="assets/menu/resume.png" width="32" height="32" alt="Resume (PDF)"></a></li>
               </ul>
             </div>
           </div>
@@ -615,7 +613,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
     </div>
   </div>
-  <div class="op-about">
+  <div id="about" class="op-about">
     <div class="op-about__inner">
       <div class="op-star-cell"><svg class="op-star" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20.00 0.00L22.94 10.96L31.76 3.82L27.69 14.42L39.02 13.82L29.50 20.00L39.02 26.18L27.69 25.58L31.76 36.18L22.94 29.04L20.00 40.00L17.06 29.04L8.24 36.18L12.31 25.58L0.98 26.18L10.50 20.00L0.98 13.82L12.31 14.42L8.24 3.82L17.06 10.96Z"/></svg></div>
       <h2 class="m-text-4 op-statement">I’m Rishi, a designer who likes calm, useful products <span class="m-pill" aria-hidden="true"></span> and the research behind them. <span class="op-quiet">I turn messy problems into clear flows, simple screens and visual systems <span class="m-pill m-pill--blue" aria-hidden="true"></span> that people can use without a manual.</span></h2>
@@ -813,23 +811,21 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div class="ct-grid">
       <div class="ct-info">
-        <a class="m-link ct-mail" href="mailto:rishi041104@gmail.com">hello@rishicharan.vercel.app</a>
+        <a class="m-link ct-mail" href="mailto:hellorishicharan@gmail.com">hellorishicharan@gmail.com</a>
         <p class="m-text">Tell me what you’re building and where it feels stuck. A few lines are plenty to start with.</p>
-        <p class="m-text-2 ct-links"><a class="m-link" href="https://github.com/rishicharan11">GitHub</a></p>
       </div>
-      <form data-8b-placeholder="form" class="ct-form" action="#" method="post">
+      <form class="ct-form" action="mailto:hellorishicharan@gmail.com" method="post" enctype="text/plain">
         <div class="ct-pair">
           <label class="m-field"><span class="m-field__label">Your name</span><input class="m-field__input" name="name" type="text" autocomplete="name" required></label>
           <label class="m-field"><span class="m-field__label">Email</span><input class="m-field__input" name="email" type="email" autocomplete="email" required></label>
         </div>
         <label class="m-field"><span class="m-field__label">What are you working on?</span><textarea class="m-field__input" name="message" rows="3" required></textarea></label>
         <div class="ct-send">
-          <button class="m-btn" type="submit"><span class="m-btn__streak" aria-hidden="true"></span><span class="m-btn__label">Send message</span></button>
-          <p class="m-text-2 ct-status" role="status" hidden>Thank you. I’ll reply by email.</p>
+          <button class="m-btn" type="submit" aria-describedby="ct-handoff"><span class="m-btn__streak" aria-hidden="true"></span><span class="m-btn__label">Send message</span></button>
+          <p id="ct-handoff" class="m-text-2 ct-status">Opens a draft in your email app.</p>
         </div>
       </form>
     </div>
-    <p class="m-text-7 ct-credit">Site template: Inertia · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a> (MIT)</p>
   </div>
 </section>
 </main>
@@ -907,13 +903,29 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </script>
 <script data-8b-part="section-script:contact">
 (() => {
-  const form = document.querySelector('#contact .ct-form');
-  const status = form.querySelector('.ct-status');
+  const contact = document.getElementById('contact');
+  const form = contact.querySelector('.ct-form');
+  const subject = contact.querySelector('.ct-title__text').textContent.trim().replaceAll('’', "'");
+  const nameField = form.elements.namedItem('name');
+  const messageField = form.elements.namedItem('message');
+
+  for (const field of [nameField, messageField]) {
+    field.addEventListener('input', () => field.setCustomValidity(''));
+  }
+
   form.addEventListener('submit', event => {
     event.preventDefault();
+    const details = new FormData(form);
+    const name = details.get('name').trim();
+    const email = details.get('email').trim();
+    const message = details.get('message').trim().replace(/\r\n|\r|\n/g, '\r\n');
+
+    nameField.setCustomValidity(name ? '' : 'Enter your name.');
+    messageField.setCustomValidity(message ? '' : 'Enter your message.');
     if (!form.reportValidity()) return;
-    status.hidden = false;
-    form.reset();
+
+    const body = `${message}\r\n\r\nRegards,\r\n${name}\r\n${email}`;
+    window.location.href = `${form.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 })();
 </script>
